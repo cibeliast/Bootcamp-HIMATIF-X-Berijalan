@@ -2,7 +2,9 @@ import express from 'express';
 import cors from 'cors';
 import authRoutes from "../routes/auth.routes.js"
 import { MErrorHandled } from '../middleware/error.middleware.js';
+import { connectRedis } from '../configs/redis.config.js';
 
+connectRedis();
 const app = express();
 
 app.use(cors());
